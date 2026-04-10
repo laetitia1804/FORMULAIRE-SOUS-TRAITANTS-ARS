@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Déclaration sous-traitant – ARS Toiture</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f0f4f8;color:#1a1a2e;font-size:14px}
+.page{max-width:680px;margin:0 auto;padding:24px 16px 60px}
+
+.header{background:#1F3864;color:#fff;border-radius:10px;padding:22px 28px;margin-bottom:18px;display:flex;align-items:center;gap:14px}
+.logo{width:44px;height:44px;background:rgba(255,255,255,.15);border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;flex-shrink:0}
+.header h1{font-size:17px;font-weight:700}
+.header p{font-size:12px;opacity:.65;margin-top:3px}
+
+.progress{display:flex;margin-bottom:18px;border-radius:8px;overflow:hidden;border:1px solid #d1d5db}
+.step{flex:1;padding:10px 6px;text-align:center;background:#fff;font-size:11px;font-weight:700;color:#9ca3af;border-right:1px solid #d1d5db}
+.step:last-child{border-right:none}
+.step.active{background:#1F3864;color:#fff}
+.step.done{background:#dcfce7;color:#166534}
+.step-num{display:block;font-size:15px;margin-bottom:1px}
+
+.pane{display:none}.pane.active{display:block}
+
+.card{background:#fff;border-radius:10px;border:1px solid #e0e6ef;padding:22px;margin-bottom:14px}
+.card h2{font-size:14px;font-weight:700;color:#1F3864;margin-bottom:18px;padding-bottom:10px;border-bottom:1px solid #f0f4f8}
+
+.field{margin-bottom:14px}
+.field:last-child{margin-bottom:0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:500px){.grid2{grid-template-columns:1fr}}
+
+label{display:block;font-size:11px;font-weight:700;color:#6b7280;margin-bottom:4px;text-transform:uppercase;letter-spacing:.4px}
+input[type=text],input[type=email],input[type=tel]{width:100%;padding:11px 13px;border:1.5px solid #d1d5db;border-radius:7px;font-size:14px;font-family:Arial,sans-serif;color:#1a1a2e;background:#fff;transition:border-color .15s}
+input:focus{outline:none;border-color:#2E74B5;box-shadow:0 0 0 3px rgba(46,116,181,.1)}
+input.err{border-color:#dc2626}
+.req{color:#dc2626}
+
+.tbl-wrap{overflow-x:auto;border-radius:8px;border:1px solid #e0e6ef;margin-bottom:10px}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th{background:#1F3864;color:#fff;padding:9px 8px;text-align:left;font-size:11px;font-weight:700;white-space:nowrap}
+td{padding:3px 3px;border-bottom:1px solid #f0f4f8;vertical-align:middle}
+tr:last-child td{border-bottom:none}
+tr:nth-child(even) td{background:#f9fafb}
+.nc{background:#dbeafe!important;color:#1e40af;font-weight:700;text-align:center;width:28px}
+td input,td select{border:1px solid #e0e6ef;border-radius:4px;padding:7px 6px;font-size:12px;width:100%;background:#fff;font-family:Arial,sans-serif}
+td input:focus,td select:focus{border-color:#2E74B5;outline:none}
+.et{background:#fef9c3!important}
+.et select{background:#fef9c3}
+.del-row{background:none;border:none;cursor:pointer;color:#d1d5db;font-size:18px;padding:0 4px}
+.del-row:hover{color:#ef4444}
+.btn-add{display:inline-flex;align-items:center;gap:5px;padding:7px 14px;border:1.5px dashed #2E74B5;border-radius:6px;background:transparent;color:#2E74B5;font-size:12px;font-weight:700;cursor:pointer;font-family:Arial,sans-serif}
+.btn-add:hover{background:#eff6ff}
+
+.pills{display:flex;gap:8px}
+.pill input{display:none}
+.pill label{padding:10px 22px;border:1.5px solid #d1d5db;border-radius:24px;cursor:pointer;font-size:13px;color:#374151;transition:all .15s;display:block;margin:0}
+.pill input:checked+label{border-color:#1F3864;background:#1F3864;color:#fff;font-weight:700}
+
+.sub-fields{margin-top:14px;padding-top:14px;border-top:1px dashed #e0e6ef}
+textarea{width:100%;padding:10px 12px;border:1.5px solid #d1d5db;border-radius:7px;font-size:13px;font-family:Arial,sans-serif;min-height:75px;resize:vertical}
+textarea:focus{outline:none;border-color:#2E74B5}
+
+.uploads{display:grid;gap:10px}
+.upload-item{border:1.5px dashed #d1d5db;border-radius:8px;padding:13px 15px;background:#fafbff;cursor:pointer;position:relative;transition:border-color .15s}
+.upload-item:hover{border-color:#2E74B5;background:#eff6ff}
+.upload-item.has-file{border-color:#059669;background:#f0fdf4;border-style:solid}
+.upload-item input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.upload-top{display:flex;align-items:center;gap:10px}
+.upload-icon{width:34px;height:34px;border-radius:7px;background:#e0e6ef;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0}
+.upload-item.has-file .upload-icon{background:#dcfce7}
+.upload-label{font-size:13px;font-weight:700;color:#1a1a2e}
+.upload-sub{font-size:11px;color:#9ca3af;margin-top:2px}
+.upload-item.has-file .upload-sub{color:#059669}
+.badge{display:inline-block;background:#fff4e6;color:#c2410c;font-size:10px;font-weight:700;padding:2px 7px;border-radius:10px;margin-left:6px;vertical-align:middle}
+.file-name{font-size:11px;color:#059669;margin-top:5px;font-weight:700;display:none}
+.upload-item.has-file .file-name{display:block}
+
+.nav{display:flex;justify-content:space-between;margin-top:18px;gap:10px}
+.btn-prev{padding:11px 22px;border:1.5px solid #d1d5db;border-radius:7px;background:#fff;font-size:13px;font-weight:700;cursor:pointer;color:#374151;font-family:Arial,sans-serif}
+.btn-next{padding:11px 26px;border:none;border-radius:7px;background:#2E74B5;font-size:13px;font-weight:700;cursor:pointer;color:#fff;font-family:Arial,sans-serif}
+.btn-next:hover{background:#1F3864}
+.btn-submit{padding:14px;border:none;border-radius:8px;background:#059669;font-size:15px;font-weight:700;cursor:pointer;color:#fff;font-family:Arial,sans-serif;width:100%}
+.btn-submit:hover{background:#047857}
+.btn-submit:disabled{background:#9ca3af;cursor:not-allowed}
+
+.recap-row{display:flex;align-items:center;padding:9px 0;border-bottom:1px solid #f0f4f8;font-size:13px}
+.recap-row:last-child{border:none}
+.rk{color:#6b7280;width:160px;flex-shrink:0;font-size:12px}
+.rv{color:#1a1a2e;font-weight:700}
+.ok{color:#059669}.miss{color:#f59e0b}
+.docs-title{margin:12px 0 6px;font-size:11px;font-weight:700;color:#6b7280;text-transform:uppercase;letter-spacing:.4px}
+
+#success{display:none;text-align:center;background:#fff;border-radius:10px;border:1px solid #e0e6ef;padding:40px 24px}
+.ok-circle{width:64px;height:64px;background:#dcfce7;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-size:30px}
+#success h2{color:#166534;font-size:18px;margin-bottom:8px}
+#success p{color:#6b7280;font-size:13px;line-height:1.7}
+</style>
+</head>
+<body>
+<div class="page">
+
+<div class="header">
+  <div class="logo">ARS</div>
+  <div>
+    <h1>Déclaration de personnel</h1>
+    <p>ARS Toiture · Formulaire sous-traitant · ~3 minutes</p>
+  </div>
+</div>
+
+<div class="progress">
+  <div class="step active" id="st1"><span class="step-num">①</span>Entreprise</div>
+  <div class="step" id="st2"><span class="step-num">②</span>Personnel</div>
+  <div class="step" id="st3"><span class="step-num">③</span>Documents</div>
+  <div class="step" id="st4"><span class="step-num">④</span>Envoi</div>
+</div>
+
+<form id="main-form" enctype="multipart/form-data">
+<input type="hidden" name="access_key" id="access_key" value="831de406-fba4-40bc-8791-19b5bae6912a">
+<input type="hidden" name="subject" id="form-subject" value="Déclaration sous-traitant – ARS Toiture">
+<input type="hidden" name="from_name" value="Formulaire ARS Toiture">
+<input type="hidden" name="redirect" value="false">
+
+<!-- ÉTAPE 1 -->
+<div class="pane active" id="pane1">
+  <div class="card">
+    <h2>Votre entreprise</h2>
+    <div class="field"><label>Raison sociale <span class="req">*</span></label><input type="text" name="raison_sociale" id="rs" placeholder="Nom de votre société"></div>
+    <div class="grid2">
+      <div class="field"><label>N° SIRET <span class="req">*</span></label><input type="text" name="siret" id="siret" placeholder="000 000 000 00000" maxlength="17"></div>
+      <div class="field"><label>Responsable <span class="req">*</span></label><input type="text" name="responsable" id="resp" placeholder="Prénom Nom"></div>
+      <div class="field"><label>Téléphone <span class="req">*</span></label><input type="tel" name="telephone" id="tel_f" placeholder="06 00 00 00 00"></div>
+      <div class="field"><label>E-mail <span class="req">*</span></label><input type="email" name="email" id="email_f" placeholder="contact@entreprise.fr"></div>
+    </div>
+  </div>
+  <div class="nav"><div></div><button type="button" class="btn-next" onclick="next1()">Suivant →</button></div>
+</div>
+
+<!-- ÉTAPE 2 -->
+<div class="pane" id="pane2">
+  <div class="card">
+    <h2>Personnel susceptible d'intervenir</h2>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr>
+          <th style="width:28px">N°</th>
+          <th style="min-width:110px">Nom</th>
+          <th style="min-width:100px">Prénom</th>
+          <th style="min-width:140px">Poste</th>
+          <th style="min-width:70px" class="et">Étranger ?</th>
+          <th style="width:24px"></th>
+        </tr></thead>
+        <tbody id="body-sal"></tbody>
+      </table>
+    </div>
+    <button type="button" class="btn-add" onclick="addSal()">+ Ajouter un salarié</button>
+  </div>
+
+  <div class="card">
+    <h2>Recours à vos propres sous-traitants</h2>
+    <div class="pills">
+      <div class="pill"><input type="radio" name="sous_traitance" id="st_non" value="Non" checked><label for="st_non">Non</label></div>
+      <div class="pill"><input type="radio" name="sous_traitance" id="st_oui" value="Oui"><label for="st_oui">Oui</label></div>
+    </div>
+    <div class="sub-fields" id="st-detail" style="display:none">
+      <label style="margin-bottom:6px">Coordonnées de vos sous-traitants</label>
+      <textarea name="detail_sous_traitants" placeholder="Société X – 06 00 00 00 00 – Domaine : étanchéité&#10;Société Y – …"></textarea>
+    </div>
+  </div>
+  <div class="nav"><button type="button" class="btn-prev" onclick="show(1)">← Retour</button><button type="button" class="btn-next" onclick="show(3)">Suivant →</button></div>
+</div>
+
+<!-- ÉTAPE 3 -->
+<div class="pane" id="pane3">
+  <div class="card">
+    <h2>Documents à joindre</h2>
+    <div class="uploads">
+
+      <div class="upload-item" id="up1">
+        <input type="file" name="KBIS" id="f1" accept=".pdf,.jpg,.jpeg,.png" onchange="fileOk(this,'up1','s1','fn1')">
+        <div class="upload-top">
+          <div class="upload-icon">📋</div>
+          <div>
+            <div class="upload-label">KBIS <span class="badge">Moins de 3 mois</span></div>
+            <div class="upload-sub" id="s1">Cliquez pour choisir le fichier</div>
+          </div>
+        </div>
+        <div class="file-name" id="fn1"></div>
+      </div>
+
+      <div class="upload-item" id="up2">
+        <input type="file" name="Attestation_URSSAF" id="f2" accept=".pdf,.jpg,.jpeg,.png" onchange="fileOk(this,'up2','s2','fn2')">
+        <div class="upload-top">
+          <div class="upload-icon">🔏</div>
+          <div>
+            <div class="upload-label">Attestation de vigilance URSSAF</div>
+            <div class="upload-sub" id="s2">Cliquez pour choisir le fichier</div>
+          </div>
+        </div>
+        <div class="file-name" id="fn2"></div>
+      </div>
+
+      <div class="upload-item" id="up3">
+        <input type="file" name="Assurance_Decennale" id="f3" accept=".pdf,.jpg,.jpeg,.png" onchange="fileOk(this,'up3','s3','fn3')">
+        <div class="upload-top">
+          <div class="upload-icon">🏗️</div>
+          <div>
+            <div class="upload-label">Assurance décennale</div>
+            <div class="upload-sub" id="s3">Cliquez pour choisir le fichier</div>
+          </div>
+        </div>
+        <div class="file-name" id="fn3"></div>
+      </div>
+
+      <div class="upload-item" id="up5">
+        <input type="file" name="Cartes_BTP" id="f5" accept=".pdf,.jpg,.jpeg,.png" multiple onchange="fileOk(this,'up5','s5','fn5')">
+        <div class="upload-top">
+          <div class="upload-icon">🪪</div>
+          <div>
+            <div class="upload-label">Cartes BTP des salariés</div>
+            <div class="upload-sub" id="s5">Sélection multiple possible — cliquez pour choisir</div>
+          </div>
+        </div>
+        <div class="file-name" id="fn5"></div>
+      </div>
+
+    </div>
+    <p style="font-size:11px;color:#9ca3af;margin-top:12px">Documents manquants ? Envoyez-les à <strong>lkinani@ars-toiture.fr</strong></p>
+  </div>
+  <div class="nav"><button type="button" class="btn-prev" onclick="show(2)">← Retour</button><button type="button" class="btn-next" onclick="buildRecap();show(4)">Vérifier →</button></div>
+</div>
+
+<!-- ÉTAPE 4 -->
+<div class="pane" id="pane4">
+  <div class="card">
+    <h2>Vérification avant envoi</h2>
+    <div id="recap"></div>
+  </div>
+  <div class="card" style="text-align:center;padding:24px">
+    <p style="font-size:13px;color:#6b7280;margin-bottom:16px">Tout est correct ? Cliquez pour envoyer.</p>
+    <button type="button" class="btn-submit" id="btn-send" onclick="sendForm()">✉&nbsp; Envoyer ma déclaration à ARS Toiture</button>
+    <p style="font-size:11px;color:#9ca3af;margin-top:10px">Destinataire : lkinani@ars-toiture.fr</p>
+  </div>
+  <div class="nav"><button type="button" class="btn-prev" onclick="show(3)">← Retour</button><div></div></div>
+</div>
+
+</form>
+
+<div id="success">
+  <div class="ok-circle">✓</div>
+  <h2>Déclaration envoyée !</h2>
+  <p>ARS Toiture a bien reçu votre déclaration et vos documents.<br>Pour toute question : <strong>lkinani@ars-toiture.fr</strong></p>
+</div>
+
+</div>
+<script>
+let sc=1;
+
+function show(n){
+  document.querySelectorAll('.pane').forEach((p,i)=>p.classList.toggle('active',i+1===n));
+  document.querySelectorAll('.step').forEach((s,i)=>{
+    s.classList.remove('active','done');
+    if(i+1===n) s.classList.add('active');
+    else if(i+1<n) s.classList.add('done');
+  });
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function next1(){
+  const ids=['rs','siret','resp','tel_f','email_f'];
+  let ok=true;
+  ids.forEach(id=>{
+    const el=document.getElementById(id);
+    if(!el.value.trim()){el.classList.add('err');ok=false;}
+    else el.classList.remove('err');
+  });
+  if(!ok){alert('Merci de remplir tous les champs obligatoires.');return;}
+  document.getElementById('form-subject').value='Déclaration – '+document.getElementById('rs').value.trim()+' – ARS Toiture';
+  show(2);
+}
+
+function addSal(){
+  const tb=document.getElementById('body-sal'),n=sc++;
+  const tr=document.createElement('tr');
+  tr.innerHTML=`<td class="nc">${n}</td>
+    <td><input type="text" name="sal_nom_${n}" placeholder="Dupont"></td>
+    <td><input type="text" name="sal_prenom_${n}" placeholder="Jean"></td>
+    <td><input type="text" name="sal_poste_${n}" placeholder="Couvreur, Chef d'équipe…"></td>
+    <td class="et"><select name="sal_etranger_${n}"><option value="Non">Non</option><option value="Oui">Oui ⚠</option></select></td>
+    <td><button type="button" class="del-row" onclick="this.closest('tr').remove()">×</button></td>`;
+  tb.appendChild(tr);
+}
+addSal();addSal();addSal();
+
+document.querySelectorAll('input[name="sous_traitance"]').forEach(r=>{
+  r.addEventListener('change',()=>{
+    document.getElementById('st-detail').style.display=
+      document.getElementById('st_oui').checked?'block':'none';
+  });
+});
+
+function fileOk(input,zone,sub,fn){
+  if(input.files&&input.files.length){
+    document.getElementById(zone).classList.add('has-file');
+    document.getElementById(sub).textContent='Fichier sélectionné';
+    document.getElementById(fn).textContent=[...input.files].map(f=>f.name).join(', ');
+    document.getElementById(zone).querySelector('.upload-icon').textContent='✅';
+  }
+}
+
+function buildRecap(){
+  const v=id=>(document.getElementById(id)||{}).value||'—';
+  const docs=[['KBIS','f1'],['Attestation URSSAF','f2'],['Assurance décennale','f3'],['Cartes BTP','f5']];
+  const sal=[];
+  document.getElementById('body-sal').querySelectorAll('tr').forEach((tr,i)=>{
+    const ins=[...tr.querySelectorAll('input,select')];
+    if(ins[0]&&ins[0].value.trim()) sal.push(`${i+1}. ${ins.map(x=>x.value).join(' · ')}`);
+  });
+  let h=`
+    <div class="recap-row"><span class="rk">Raison sociale</span><span class="rv">${v('rs')}</span></div>
+    <div class="recap-row"><span class="rk">SIRET</span><span class="rv">${v('siret')}</span></div>
+    <div class="recap-row"><span class="rk">Responsable</span><span class="rv">${v('resp')}</span></div>
+    <div class="recap-row"><span class="rk">Téléphone</span><span class="rv">${v('tel_f')}</span></div>
+    <div class="recap-row"><span class="rk">E-mail</span><span class="rv">${v('email_f')}</span></div>
+    <div class="recap-row"><span class="rk">Personnel déclaré</span><span class="rv">${sal.length} salarié(s)</span></div>
+    <div class="recap-row"><span class="rk">Sous-traitants propres</span><span class="rv">${document.querySelector('input[name="sous_traitance"]:checked').value}</span></div>
+    <div class="docs-title">Documents joints</div>`;
+  docs.forEach(([label,fid])=>{
+    const el=document.getElementById(fid);
+    const ok=el&&el.files&&el.files.length>0;
+    h+=`<div class="recap-row"><span class="rk">${label}</span><span class="${ok?'ok':'miss'}">${ok?'✓ Joint':'— Non joint'}</span></div>`;
+  });
+  document.getElementById('recap').innerHTML=h;
+}
+
+async function sendForm(){
+  const btn=document.getElementById('btn-send');
+  btn.disabled=true;btn.textContent='Envoi en cours…';
+  const sal=[];
+  document.getElementById('body-sal').querySelectorAll('tr').forEach((tr,i)=>{
+    const vals=[...tr.querySelectorAll('input,select')].map(x=>x.value||'').filter(Boolean);
+    if(vals.length) sal.push(`${i+1}. ${vals.join(' | ')}`);
+  });
+  const fd=new FormData(document.getElementById('main-form'));
+  if(sal.length) fd.append('personnel',sal.join('\n'));
+  try{
+    const res=await fetch('https://api.web3forms.com/submit',{method:'POST',body:fd});
+    const data=await res.json();
+    if(data.success){
+      document.getElementById('main-form').style.display='none';
+      document.querySelector('.progress').style.display='none';
+      document.querySelector('.header').style.display='none';
+      document.getElementById('success').style.display='block';
+    } else {
+      btn.disabled=false;btn.textContent='✉ Envoyer ma déclaration à ARS Toiture';
+      alert('Erreur : '+(data.message||'Réessayez.'));
+    }
+  } catch(e){
+    btn.disabled=false;btn.textContent='✉ Envoyer ma déclaration à ARS Toiture';
+    alert('Erreur réseau. Vérifiez votre connexion et réessayez.');
+  }
+}
+</script>
+</body>
+</html>
